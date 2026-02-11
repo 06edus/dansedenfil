@@ -182,7 +182,7 @@ body {
   </div>
 
   <div class="screen" onclick="nextScreen()">
-    <p><ÖNCELİKLE/p>
+    <p>ÖNCELİKLE</p>
     <h1>SENİ COK SEVİYORUM</h1>
   </div>
 
@@ -226,10 +226,10 @@ body {
   <input id="q3" placeholder="cevabı yaz" />
 
   <p>En çok yediğimiz 3 yemek?</p>
-  <input> id="q4" placeholder="cevabı yaz" />
+  <input id="q4" placeholder="cevabı yaz" />
 
   <p>Seni en çok öptüğüm yer?(beylerbeyi hariiiccc)</p>
-  <input> id="q5" placeholder="cevabı yaz" />
+  <input id="q5" placeholder="cevabı yaz" />
 
   <br>
   <button onclick="checkPuzzle()">Kontrol Et</button>
@@ -329,21 +329,27 @@ Ve iyi ki kalbim seni seçmiş.
   }
 
   function checkPuzzle() {
-    const q1 = document.getElementById("q1").value.toLowerCase().trim();
-    const q2 = document.getElementById("q2").value.toLowerCase().trim();
-    const q3 = document.getElementById("q3").value.toLowerCase().trim();
-    const q4 = document.getElementById("q4").value.toLowerCase().trim();
-    const q5 = document.getElementById("q5").value.toLowerCase().trim();
+  const q1 = document.getElementById("q1").value.toLowerCase().trim();
+  const q2 = document.getElementById("q2").value.toLowerCase().trim();
+  const q3 = document.getElementById("q3").value.toLowerCase().trim();
+  const q4 = document.getElementById("q4").value.toLowerCase().trim();
+  const q5 = document.getElementById("q5").value.toLowerCase().trim();
 
-    const result = document.getElementById("result");
+  const result = document.getElementById("result");
 
-    if (
-      (q1 === "seni çok seviyorum" || q1 === "sana çok aşığım") &&
-      (q2 === "boyun"  
-      q3 === "fil"
-      (q4 === "gözleme hamburger tavuk" ||q4 === "gözleme hamburger çıtır tavuk") &&
-      q5 === "dudak"
-    ) {
+  if (
+    (q1 === "seni çok seviyorum" || q1 === "sana çok aşığım") &&
+    q2 === "boyun" &&
+    q3 === "fil" &&
+    (q4 === "gözleme hamburger tavuk" || q4 === "gözleme hamburger çıtır tavuk") &&
+    q5 === "dudak"
+  ) {
+    result.innerText = "Hepsi doğru… seni çok seviyorum 💚";
+    setTimeout(nextScreen, 1200);
+  } else {
+    result.innerText = "Hmm… tekrar dene tonton 😌";
+  }
+}
       result.innerText = "Hepsi doğru… seni çok seviyorum 💚";
       setTimeout(nextScreen, 1200);
     } else {
